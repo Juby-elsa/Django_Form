@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{block.super}}
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <form  action= "{% url 'save' %}" method= "post" class="container mx-auto card p-4">
+        <!-- {% for message in messages %}
+        {% if message.tags == 'error' %}
+        <div class="mb-3 alert alert-danger">{{message}}</div>
+        {% else %}
+        <div class="mb-3 alert alert-success">{{message}}</div>
+        {% endif %}
+        {% endfor %} -->
+        <!-- <div class="mb-3 alert alert-danger">Details Not saved</div>
+        <div class="mb-3 alert alert-success">Details saved</div> -->
+
+        {% include 'components/ShowMessage.html' %}
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="title">Note Title</label>
+            <input name="title"
+                type="text" 
+                id="title" 
+                class="form-control" 
+                placeholder="Enter Note Title">
+        </div>
+
+        <div class="mb-3">
+            <label for="desc">Note Description</label>
+            <textarea name="description"
+                rows="5" 
+                id="desc" 
+                class="form-control" 
+                placeholder="Enter Note Description"></textarea>
+        </div>
+
+        <div class="mb-3">
+            
+            <button 
+                style="width: 100%;" 
+                class="btn btn-primary">
+                Add Note <i class="fa-solid fa-arrow-right"></i>  
+            </button>
+        </div>
+        
+    </form>
+    <div class="container">
+    <h1>Notes</h1>
+
+    <div class="row">
+        {% for note in notes %}
+        <div class="p-2 col-sm-2 col-md-3 col-lg-4">
+            <div class="card">
+                <div class="card-body">
+                    <h4>{{ note.title }}</h4>
+                    <p>{{ note.description }}</p>
+                </div>
+
+                <div class="card-footer">
+                    <a class="btn btn-sm btn-primary" href="{% url 'editView' note.id %}">Edit</a>
+                    <a class="btn btn-sm btn-danger" href="{% url 'deleteView' note.id %}">Delete</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+</div>
+
+{% endblock %}
+

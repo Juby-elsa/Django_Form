@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Edit Note
+{% endblock %}
+
+{% block content %}
+
+    <h1>Edit Note</h1>
+    <form action="{% url 'editView' note.id %}" method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="title">Note Title</label>
+            <input name="title"
+                type="text" 
+                id="title" 
+                class="form-control" 
+                placeholder="Enter Note Title"
+                value="{{ note.title }}">
+        </div>
+
+        <div class="mb-3">
+            <label for="desc">Note Description</label>
+            <textarea name="description"
+                rows="5" 
+                id="desc" 
+                class="form-control" 
+                placeholder="Enter Note Description">{{ note.description }}</textarea>
+        </div>
+
+        <div class="mb-3">
+            
+            <button 
+                style="width: 100%;" 
+                class="btn btn-primary">
+                Update Note <i class="fa-solid fa-arrow-right"></i>  
+            </button>
+        </div>
+{% endblock %}
